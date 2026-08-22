@@ -155,3 +155,34 @@ pod install
 - `UIKitLineChartViewController.swift`: مثال كامل لتطبيق UIKit.
 - `SwiftUIChartView.swift`: غلاف SwiftUI قابل لإعادة الاستخدام.
 - `README.md`: شرح الاستخدام والتثبيت.
+
+## SwiftUI متقدم: تحديث حي ورسوم متحركة
+
+يوضح الملف `LiveAnimatedSwiftUIChart.swift` كيفية تحديث الرسم كل 0.8 ثانية باستخدام `Timer.publish`، مع الاحتفاظ بعدد محدود من النقاط، وإتاحة الإيقاف والاستئناف وإعادة الضبط. يستخدم الغلاف `AnimatedSwiftChartView` انتقال `transitionCrossDissolve` عند إعادة بناء طبقات SwiftChart، بينما تستخدم الواجهة `withAnimation` لتحريك تغييرات الحالة في SwiftUI.
+
+```swift
+struct LiveAnimatedSwiftUIChart: View {
+    @State private var points = [18.0, 22.0, 20.0, 27.0]
+    @State private var isRunning = true
+
+    private let timer = Timer.publish(
+        every: 0.8,
+        on: .main,
+        in: .common
+    ).autoconnect()
+
+    var body: some View {
+        AnimatedSwiftChartView(values: points, animated: true)
+            .frame(height: 250)
+            .onReceive(timer) { _ in
+                guard isRunning else { return }
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    points.append(Double.random(in: 15...40))
+                    if points.count > 24 { points.removeFirst() }
+                }
+            }
+    }
+}
+```
+
+لإيقاف التحديث مؤقتاً، غيّر `isRunning` إلى `false`. ولتعطيل الانتقال البصري مع إبقاء التحديث الحي، مرّر `animated: false` إلى `AnimatedSwiftChartView`.

@@ -126,6 +126,25 @@ struct DashboardView: View {
     }
 }</code></pre>
         </details>
+
+        <details>
+            <summary>SwiftUI متقدم: تحديث حي ورسوم متحركة</summary>
+            <pre><code>private let timer = Timer.publish(
+    every: 0.8, on: .main, in: .common
+).autoconnect()
+
+.onReceive(timer) { _ in
+    guard isRunning else { return }
+    withAnimation(.easeInOut(duration: 0.35)) {
+        points.append(Double.random(in: 15...40))
+        if points.count &gt; 24 { points.removeFirst() }
+    }
+}
+
+AnimatedSwiftChartView(values: points, animated: true)
+    .frame(height: 250)</code></pre>
+            <p class="note">يتوفر المثال الكامل مع أزرار الإيقاف والاستئناف وإعادة الضبط في ملف <code>Examples/LiveAnimatedSwiftUIChart.swift</code>.</p>
+        </details>
     </section>
 
     <footer>يتم استضافة هذه الصفحة عبر GitHub Pages لمشروع teleco.</footer>
