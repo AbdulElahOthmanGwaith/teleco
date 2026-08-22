@@ -5,67 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SwiftChart - مكتبة الرسوم البيانية</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            text-align: center;
-            background-color: #f4f7f6;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        h1 { color: #007AFF; }
-        p { font-size: 1.2em; }
-        .btn {
-            display: inline-block;
-            background: #007AFF;
-            color: white;
-            padding: 10px 25px;
-            text-decoration: none;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-        .features {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 30px;
-            text-align: right;
-        }
-        .feature-item {
-            flex: 1;
-            padding: 10px;
-        }
+        :root { color-scheme: light; --blue: #007aff; --ink: #18202a; --muted: #617080; --surface: #ffffff; --background: #f4f7fb; --code: #101827; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: var(--background); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; }
+        .container { max-width: 1080px; margin: 0 auto; }
+        .hero, .card { background: var(--surface); border-radius: 18px; box-shadow: 0 10px 30px rgba(31, 52, 73, .08); }
+        .hero { padding: 48px 32px; text-align: center; }
+        h1 { margin: 0 0 10px; color: var(--blue); font-size: clamp(2rem, 5vw, 3.2rem); }
+        h2 { margin-top: 0; color: var(--ink); }
+        h3 { color: var(--blue); }
+        .lead { color: var(--muted); font-size: 1.2rem; }
+        .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+        .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; color: white; background: var(--blue); text-decoration: none; font-weight: 700; }
+        .btn.secondary { color: var(--blue); background: #e8f2ff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
+        .card { padding: 26px; text-align: right; }
+        .features { padding-right: 22px; }
+        details { margin-top: 20px; border: 1px solid #d9e1ea; border-radius: 12px; overflow: hidden; background: #fbfdff; }
+        summary { cursor: pointer; padding: 16px 18px; font-weight: 700; color: var(--blue); }
+        pre { direction: ltr; text-align: left; overflow-x: auto; margin: 0; padding: 18px; background: var(--code); color: #e5edf7; font: .86rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .note { color: var(--muted); font-size: .95rem; }
+        footer { margin: 28px 0 8px; text-align: center; color: var(--muted); font-size: .9rem; }
     </style>
 </head>
 <body>
-    <div class="container">
+<main class="container">
+    <section class="hero">
         <h1>SwiftChart Enhanced</h1>
-        <p>مرحباً بك في النسخة المطورة من مكتبة SwiftChart للرسوم البيانية على iOS.</p>
-        
-        <div class="features">
-            <div class="feature-item">
-                <h3>📈 ميزات جديدة</h3>
-                <ul>
-                    <li>دعم الخطوط المنقطة</li>
-                    <li>إضافة نقاط مخصصة</li>
-                    <li>توافق مع Swift الحديثة</li>
-                </ul>
-            </div>
+        <p class="lead">مكتبة رسوم بيانية بسيطة وقابلة للتخصيص لتطبيقات iOS المكتوبة بلغة Swift.</p>
+        <div class="buttons">
+            <a class="btn" href="https://github.com/AbdulElahOthmanGwaith/teleco">المستودع على GitHub</a>
+            <a class="btn secondary" href="https://github.com/AbdulElahOthmanGwaith/teleco/tree/main/Examples">جميع الأمثلة</a>
         </div>
+    </section>
 
-        <a href="https://github.com/AbdulElahOthmanGwaith/SwiftChart-Enhanced" class="btn">عرض الكود على GitHub</a>
-        
-        <p style="margin-top: 40px; font-size: 0.9em; color: #666;">
-            يتم استضافة هذا الموقع عبر GitHub Pages لمشروع teleco.
-        </p>
-    </div>
+    <section class="grid">
+        <article class="card">
+            <h2>الميزات</h2>
+            <ul class="features">
+                <li>رسوم خطية ومساحات مملوءة.</li>
+                <li>خطوط منقطة ونقاط بيانات قابلة للتخصيص.</li>
+                <li>سلاسل متعددة وتفاعل باللمس.</li>
+                <li>إمكانية دمجها في UIKit وSwiftUI.</li>
+            </ul>
+        </article>
+        <article class="card">
+            <h2>التثبيت</h2>
+            <p>أضف المكتبة إلى مشروعك عبر CocoaPods أو أضف ملفات مجلد <code>Source</code> مباشرة إلى مشروع Xcode.</p>
+            <pre><code>pod 'SwiftChart',
+    :git =&gt; 'https://github.com/AbdulElahOthmanGwaith/teleco.git'</code></pre>
+        </article>
+    </section>
+
+    <section class="card" style="margin-top:24px">
+        <h2>أمثلة الاستخدام</h2>
+        <p class="note">الأمثلة الكاملة متاحة في مجلد <code>Examples</code> داخل المستودع.</p>
+
+        <details open>
+            <summary>Swift / UIKit: إنشاء رسم بياني</summary>
+            <pre><code>import UIKit
+import SwiftChart
+
+final class SalesViewController: UIViewController {
+    private let chart = Chart(frame: .zero)
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        chart.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(chart)
+
+        NSLayoutConstraint.activate([
+            chart.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            chart.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            chart.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            chart.heightAnchor.constraint(equalToConstant: 240)
+        ])
+
+        let series = ChartSeries([12, 18, 15, 25, 31, 28, 40])
+        series.color = ChartColors.blueColor()
+        series.area = true
+        series.showDots = true
+        chart.add(series)
+    }
+}</code></pre>
+        </details>
+
+        <details>
+            <summary>SwiftUI: استخدام UIViewRepresentable</summary>
+            <pre><code>import SwiftUI
+import SwiftChart
+
+struct SwiftChartView: UIViewRepresentable {
+    let values: [Double]
+
+    func makeUIView(context: Context) -&gt; Chart {
+        Chart(frame: .zero)
+    }
+
+    func updateUIView(_ chart: Chart, context: Context) {
+        chart.removeAllSeries()
+        let series = ChartSeries(values)
+        series.area = true
+        series.showDots = true
+        chart.add(series)
+        chart.setNeedsDisplay()
+    }
+}
+
+struct DashboardView: View {
+    @State private var points = [8.0, 12.0, 10.0, 18.0, 16.0, 22.0]
+
+    var body: some View {
+        VStack {
+            SwiftChartView(values: points)
+                .frame(height: 240)
+            Button("Add point") { points.append((points.last ?? 0) + 3) }
+        }
+        .padding()
+    }
+}</code></pre>
+        </details>
+    </section>
+
+    <footer>يتم استضافة هذه الصفحة عبر GitHub Pages لمشروع teleco.</footer>
+</main>
 </body>
 </html>
